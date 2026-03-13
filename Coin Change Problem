@@ -1,0 +1,23 @@
+def getWays(n, c):
+    memo = {}
+
+    def solve(i, amount):
+
+        if amount == 0:
+            return 1
+
+        if amount < 0 or i == len(c):
+            return 0
+
+        if (i, amount) in memo:
+            return memo[(i, amount)]
+
+        take = solve(i, amount - c[i])
+
+        skip = solve(i + 1, amount)
+
+        memo[(i, amount)] = take + skip
+
+        return memo[(i, amount)]
+
+    return solve(0, n)
