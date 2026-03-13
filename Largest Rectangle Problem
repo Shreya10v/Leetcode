@@ -1,0 +1,26 @@
+def largestRectangle(h):
+    stack=[]
+    max_area=0
+    i=0
+    n=len(h)
+    while i<n:
+        if not stack or h[i]>=h[stack[-1]]:
+            stack.append(i)
+            i+=1
+        else:
+            top=stack.pop()
+            if not stack:
+                width=i
+            else:
+                width= i-stack[-1]-1
+            area=h[top]*width
+            max_area=max(max_area,area)
+    while stack:
+        top=stack.pop()
+        if not stack:
+            width=n
+        else:
+            width=n-stack[-1]-1
+        area=h[top]*width
+        max_area=max(max_area,area)
+    return max_area
