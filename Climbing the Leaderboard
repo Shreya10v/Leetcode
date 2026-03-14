@@ -1,0 +1,13 @@
+def climbingLeaderboard(ranked, player):
+    res=[]
+    ranked=sorted(list(set(ranked)), reverse=True)
+    n=len(ranked)
+    m=len(player)
+    i=n-1
+    for j in range(m):
+        while i>=0 and player[j]>=ranked[i]:
+            i-=1
+            
+        res.append(i+2)
+        
+    return res
